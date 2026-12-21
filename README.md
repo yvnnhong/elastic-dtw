@@ -28,6 +28,14 @@ matched_points = dtw.convert_path_indices_to_original_coordinates()
 
 `distance_km` is the score. `index_path` is pairs of indexes into the two paths. `matched_points` is those same pairs as coordinates.
 
+## Testing
+From the project root:
+
+```bash
+pip install -e .
+python -m pytest tests/test_core.py
+```
+
 ## Repository
 
 ```text
