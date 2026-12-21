@@ -1,8 +1,8 @@
 # elastic-dtw
 
-Dynamic Time Warping for Python.
+Dynamic Time Warping for two latitude-longitude paths.
 
-Compare two series that may be stretched or compressed in time. The result is a distance and the alignment path that produced it. A series can be one-dimensional or multi-dimensional. A GPS track is a multi-dimensional series: pass a Haversine distance and the same algorithm applies.
+Each path is a list of `(lat, lon)` points. The class returns the accumulated Haversine distance in kilometers, the cost matrix, and the alignment path. The window is a Sakoe-Chiba band measured in points, not in kilometers. It limits how far the match can drift in time. It does not limit geographic distance.
 
 ## Install
 
@@ -15,71 +15,50 @@ pip install -e .
 ## Usage
 
 ```python
-import numpy as np
 from elastic_dtw import DTW
 
-x = np.array([1.0, 2.0, 3.0, 4.0, 5.0])
-y = np.array([1.0, 2.0, 2.0, 3.0, 4.0, 5.0])
+individual = [(64.1, -21.9), (64.2, -21.5), (64.4, -21.0)]
+template = [(64.0, -22.0), (64.2, -21.4), (64.5, -20.8)]
 
-result = DTW().compute(x, y)
-print(result.distance)
-print(result.path)
+dtw = DTW(individual, template, W=2)
+distance_km, matrix = dtw.dynamic_time_warping()
+index_path = dtw.backtrack()
+matched_points = dtw.convert_path_indices_to_original_coordinates()
 ```
 
-Latitude and longitude tracks use shape `(n, 2)`. `window` is a Sakoe-Chiba radius.
+`distance_km` is the score. `index_path` is pairs of indexes into the two paths. `matched_points` is those same pairs as `(lat, lon)` coordinates.
 
-```python
-from elastic_dtw import DTW
-from elastic_dtw.distance import haversine
-
-result = DTW(dist=haversine, window=50).compute(track_a, track_b)
-```
-
-`DTW` and `Alignment` are imported from the package root. They are defined in `core.py` and `alignment.py`, then re-exported by `src/elastic_dtw/__init__.py`.
+`DTW` is defined in `core.py` and re-exported from `src/elastic_dtw/__init__.py`.
 
 ## Roadmap
 
 **Now**
 
-- Two series in, distance and path out
-- Euclidean distance by default
-- Optional window
-- Multi-dimensional points, including lat/lon via Haversine
+- Two lat/lon paths and a window
+- Accumulated Haversine distance in kilometers
+- Cost matrix
+- Index path and the matching coordinates
 
 **Next**
 
-- Manhattan and squared Euclidean
-- Sakoe-Chiba and Itakura as constraint objects
-- Step patterns
-- Open-begin and open-end matching
-- Pairwise distance matrix for a collection that fits in memory
+- Tests for a known distance and a known path
+- Package import (`from elastic_dtw import DTW`)
 
 **Later**
 
-- Derivative DTW
-- Soft-DTW
-- DTW barycenter averaging
-- Alignment plots
-- Optional PySpark helpers for very large collections of tracks
+- A second local distance, only if this one is no longer enough
+- Pairwise comparison of many paths
+- Plots of the path
+- Optional PySpark helpers for very large collections
+- A written walkthrough of the cost matrix
 
-## Package
+## Files
 
 | Path | Role |
 | --- | --- |
-| `src/elastic_dtw/__init__.py` | Re-exports `DTW` and `Alignment` for `from elastic_dtw import DTW`. |
-| `src/elastic_dtw/core.py` | Runs DTW on two series and returns the distance and the path. |
-| `src/elastic_dtw/alignment.py` | Holds the result: distance, path, and later warp and plot helpers. |
-| `src/elastic_dtw/distance.py` | Point distances: Euclidean, Manhattan, squared Euclidean, and Haversine. |
-| `src/elastic_dtw/constraints/window.py` | Sakoe-Chiba and Itakura limits on the alignment. |
-| `src/elastic_dtw/constraints/step.py` | Which steps the path is allowed to take. |
-| `src/elastic_dtw/variants/derivative.py` | Derivative DTW. |
-| `src/elastic_dtw/variants/soft.py` | Soft-DTW. |
-| `src/elastic_dtw/barycenter.py` | DTW barycenter averaging. |
-| `src/elastic_dtw/matrix.py` | Pairwise distances over a collection of series. |
-| `src/elastic_dtw/preprocessing.py` | Z-normalization and differencing. |
-| `src/elastic_dtw/plot.py` | Cost-matrix and alignment plots. |
-| `src/elastic_dtw/spark/udfs.py` | Spark pandas UDF around `DTW.compute`. |
-| `src/elastic_dtw/spark/pairwise.py` | One-to-many and all-pairs comparisons on Spark. |
+| `src/elastic_dtw/__init__.py` | Re-exports `DTW` for `from elastic_dtw import DTW`. |
+| `src/elastic_dtw/core.py` | Compares two lat/lon paths and returns the distance, the matrix, and the path. |
+| `tests/test_core.py` | Checks a known pair of paths against a known distance and path. |
 | `docs/how-dtw-works.md` | Walkthrough of the cost matrix and the path. |
 
 ## License
