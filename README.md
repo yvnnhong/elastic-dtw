@@ -1,8 +1,8 @@
 # elastic-dtw
 
-Dynamic Time Warping for two latitude-longitude paths.
+This is a Dynamic Time Warping library made specifically for latitude-longitude paths.
 
-Each path is a list of `(lat, lon)` points. The result is the accumulated Haversine distance in kilometers, the cost matrix, and the alignment path. The window is a Sakoe-Chiba band measured in points, not kilometers. It limits how far the match can drift in time. It does not limit geographic distance.
+Each path is a list of `(lat, lon)` points. Comparing two paths returns the accumulated Haversine distance in kilometers, the cost matrix, and the alignment path. The window counts observations, not kilometers. `W = 30` means the match may drift by 30 points along the path. If those points are one day apart, that is 30 days. It does not mean 30 km.
 
 ## Install
 
@@ -36,10 +36,16 @@ elastic-dtw/
 ├── pyproject.toml
 ├── docs/
 │   └── how-dtw-works.md
-├── src/
-│   └── elastic_dtw/
+├── src/elastic_dtw/
+│   ├── __init__.py
+│   ├── core.py
+│   ├── step.py
+│   ├── soft.py
+│   ├── barycenter.py
+│   └── spark/
 │       ├── __init__.py
-│       └── core.py
+│       ├── udfs.py
+│       └── pairwise.py
 └── tests/
     └── test_core.py
 ```
@@ -48,35 +54,34 @@ elastic-dtw/
 | --- | --- |
 | `src/elastic_dtw/__init__.py` | Re-exports `DTW` for `from elastic_dtw import DTW`. |
 | `src/elastic_dtw/core.py` | Compares two lat/lon paths and returns the distance, the matrix, and the path. |
+| `src/elastic_dtw/step.py` | Allowed steps for the warping path. |
+| `src/elastic_dtw/soft.py` | Soft-DTW, a differentiable distance. |
+| `src/elastic_dtw/barycenter.py` | DTW barycenter averaging. |
+| `src/elastic_dtw/spark/__init__.py` | Spark entry point. Importing it requires PySpark. |
+| `src/elastic_dtw/spark/udfs.py` | Pandas UDF that calls `DTW` on each pair. |
+| `src/elastic_dtw/spark/pairwise.py` | One-to-many and all-pairs comparisons, including a broadcast reference path. |
 | `tests/test_core.py` | Checks a known pair of paths against a known distance and path. |
 | `docs/how-dtw-works.md` | Walkthrough of the cost matrix and the path. |
 | `pyproject.toml` | Package name, dependencies, and install settings. |
-
-Haversine and the Sakoe-Chiba window stay inside `core.py`. They do not get their own modules.
 
 ## Roadmap
 
 **Now**
 
-- Two lat/lon paths and a window
-- Accumulated Haversine distance in kilometers
-- Cost matrix
-- Index path and the matching coordinates
-
-**Next**
-
-- Tests for a known distance and a known path
-- `from elastic_dtw import DTW`
+- `core.py`
+- `__init__.py`
+- `tests/test_core.py`
 
 **Later**
 
-- Pairwise comparison of many paths
-- Plots of the alignment
-- Optional PySpark helpers for very large collections
-- The written walkthrough in `docs/how-dtw-works.md`
+- `step.py`
+- `soft.py`
+- `barycenter.py`
+- `spark/`
+- `docs/how-dtw-works.md`
 
-Those later pieces get a file when they are built. Soft-DTW, barycenter averaging, and alternate step patterns are not part of this library.
+Those later files are part of the library. Each one is added when that feature is written.
 
 ## License
 
-MIT 
+TBD
