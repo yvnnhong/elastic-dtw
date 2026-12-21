@@ -33,7 +33,7 @@ From the project root:
 
 ```bash
 pip install -e .
-python -m pytest tests/test_core.py
+python -m pytest tests/test_core.py tests/test_soft.py
 ```
 
 ## Repository
