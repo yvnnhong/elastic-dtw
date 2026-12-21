@@ -1,12 +1,12 @@
 # elastic-dtw
 
-This is a Dynamic Time Warping library made specifically for latitude-longitude paths.
+This is a Dynamic Time Warping library, written specifically for latitude-longitude paths.
 
-Each path is a list of `(lat, lon)` points. Comparing two paths returns the accumulated Haversine distance in kilometers, the cost matrix, and the alignment path. The window counts observations, not kilometers. `W = 30` means the match may drift by 30 points along the path. If those points are one day apart, that is 30 days. It does not mean 30 km.
+Each path is a list of `(lat, lon)` points. Comparing two paths returns the accumulated Haversine distance in kilometers, the cost matrix, and the alignment path. `r * (len(template) / len(individual))` is the diagonal. `W` is how far a cell may sit from it.
 
 ## Install
 
-Not published yet.
+Not published yet. Still in progress. 
 
 ```bash
 pip install -e .
@@ -64,24 +64,6 @@ elastic-dtw/
 | `docs/how-dtw-works.md` | Walkthrough of the cost matrix and the path. |
 | `pyproject.toml` | Package name, dependencies, and install settings. |
 
-## Roadmap
-
-**Now**
-
-- `core.py`
-- `__init__.py`
-- `tests/test_core.py`
-
-**Later**
-
-- `step.py`
-- `soft.py`
-- `barycenter.py`
-- `spark/`
-- `docs/how-dtw-works.md`
-
-Those later files are part of the library. Each one is added when that feature is written.
-
 ## License
 
-TBD
+MIT 
