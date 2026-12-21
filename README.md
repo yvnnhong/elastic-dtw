@@ -39,7 +39,6 @@ elastic-dtw/
 ├── src/elastic_dtw/
 │   ├── __init__.py
 │   ├── core.py
-│   ├── step.py
 │   ├── soft.py
 │   ├── barycenter.py
 │   └── spark/
@@ -54,7 +53,6 @@ elastic-dtw/
 | --- | --- |
 | `src/elastic_dtw/__init__.py` | Re-exports `DTW` for `from elastic_dtw import DTW`. |
 | `src/elastic_dtw/core.py` | Compares two lat/lon paths and returns the distance, the matrix, and the path. |
-| `src/elastic_dtw/step.py` | Allowed steps for the warping path. |
 | `src/elastic_dtw/soft.py` | Soft-DTW, a differentiable distance. |
 | `src/elastic_dtw/barycenter.py` | DTW barycenter averaging. |
 | `src/elastic_dtw/spark/__init__.py` | Spark entry point. Importing it requires PySpark. |
