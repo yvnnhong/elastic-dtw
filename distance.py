@@ -1,1 +1,0 @@
-# euclidean, manhattan, haversine, custom
