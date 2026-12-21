@@ -1,8 +1,8 @@
 # elastic-dtw
 
-This is a Dynamic Time Warping library, written specifically for latitude-longitude paths.
+This is a Dynamic Time Warping library, written specifically for comparing latitude-longitude paths.
 
-Each path is a list of `(lat, lon)` points. Comparing two paths returns the accumulated Haversine distance in kilometers, the cost matrix, and the alignment path. `r * (len(template) / len(individual))` is the diagonal. `W` is how far a cell may sit from it.
+Each path is a list of `(lat, lon)` points. Comparing two paths returns the accumulated Haversine distance in kilometers, the cost matrix, and the alignment path. `r * (len(template) / len(individual))` is the diagonal of the resulting matrix. `W` is how far a cell may sit from it in either direction. 
 
 ## Install
 
