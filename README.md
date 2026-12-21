@@ -63,4 +63,4 @@ matched_points = dtw.convert_path_indices_to_original_coordinates()
 
 ## License
 
-TBD
+MIT
