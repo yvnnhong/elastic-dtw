@@ -2,7 +2,7 @@
 
 Dynamic Time Warping for two latitude-longitude paths.
 
-Each path is a list of `(lat, lon)` points. The class returns the accumulated Haversine distance in kilometers, the cost matrix, and the alignment path. The window is a Sakoe-Chiba band measured in points, not in kilometers. It limits how far the match can drift in time. It does not limit geographic distance.
+Each path is a list of `(lat, lon)` points. The result is the accumulated Haversine distance in kilometers, the cost matrix, and the alignment path. The window is a Sakoe-Chiba band measured in points, not kilometers. It limits how far the match can drift in time. It does not limit geographic distance.
 
 ## Install
 
@@ -26,9 +26,33 @@ index_path = dtw.backtrack()
 matched_points = dtw.convert_path_indices_to_original_coordinates()
 ```
 
-`distance_km` is the score. `index_path` is pairs of indexes into the two paths. `matched_points` is those same pairs as `(lat, lon)` coordinates.
+`distance_km` is the score. `index_path` is pairs of indexes into the two paths. `matched_points` is those same pairs as coordinates.
 
-`DTW` is defined in `core.py` and re-exported from `src/elastic_dtw/__init__.py`.
+## Repository
+
+```text
+elastic-dtw/
+├── README.md
+├── pyproject.toml
+├── docs/
+│   └── how-dtw-works.md
+├── src/
+│   └── elastic_dtw/
+│       ├── __init__.py
+│       └── core.py
+└── tests/
+    └── test_core.py
+```
+
+| Path | Role |
+| --- | --- |
+| `src/elastic_dtw/__init__.py` | Re-exports `DTW` for `from elastic_dtw import DTW`. |
+| `src/elastic_dtw/core.py` | Compares two lat/lon paths and returns the distance, the matrix, and the path. |
+| `tests/test_core.py` | Checks a known pair of paths against a known distance and path. |
+| `docs/how-dtw-works.md` | Walkthrough of the cost matrix and the path. |
+| `pyproject.toml` | Package name, dependencies, and install settings. |
+
+Haversine and the Sakoe-Chiba window stay inside `core.py`. They do not get their own modules.
 
 ## Roadmap
 
@@ -42,25 +66,17 @@ matched_points = dtw.convert_path_indices_to_original_coordinates()
 **Next**
 
 - Tests for a known distance and a known path
-- Package import (`from elastic_dtw import DTW`)
+- `from elastic_dtw import DTW`
 
 **Later**
 
-- A second local distance, only if this one is no longer enough
 - Pairwise comparison of many paths
-- Plots of the path
+- Plots of the alignment
 - Optional PySpark helpers for very large collections
-- A written walkthrough of the cost matrix
+- The written walkthrough in `docs/how-dtw-works.md`
 
-## Files
-
-| Path | Role |
-| --- | --- |
-| `src/elastic_dtw/__init__.py` | Re-exports `DTW` for `from elastic_dtw import DTW`. |
-| `src/elastic_dtw/core.py` | Compares two lat/lon paths and returns the distance, the matrix, and the path. |
-| `tests/test_core.py` | Checks a known pair of paths against a known distance and path. |
-| `docs/how-dtw-works.md` | Walkthrough of the cost matrix and the path. |
+Those later pieces get a file when they are built. Soft-DTW, barycenter averaging, and alternate step patterns are not part of this library.
 
 ## License
 
-MIT
+MIT 
