@@ -6,12 +6,17 @@ Each path is a list of `(lat, lon)` points. Comparing two paths with ordinary DT
 
 Please note that `core.py`, `soft.py`, and `barycenter.py` only take lists of `(lat, lon)` as input, and only score them with the haversine. They do NOT take a generic 1-D series. The Spark package is only a way to run those same functions on many paths. It is not a second DTW.
 
+```markdown
 ## Install
 
-Not published yet. Still in progress.
+```bash
+pip install elastic-dtw
+```
+
+The Spark functions need PySpark as well. Importing the rest of the package does not.
 
 ```bash
-pip install -e .
+pip install elastic-dtw pyspark pandas
 ```
 
 ## Which one to use

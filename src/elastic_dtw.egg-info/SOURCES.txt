@@ -8,8 +8,11 @@ src/elastic_dtw/soft.py
 src/elastic_dtw.egg-info/PKG-INFO
 src/elastic_dtw.egg-info/SOURCES.txt
 src/elastic_dtw.egg-info/dependency_links.txt
+src/elastic_dtw.egg-info/requires.txt
 src/elastic_dtw.egg-info/top_level.txt
 src/elastic_dtw/spark/__init__.py
 src/elastic_dtw/spark/pairwise.py
 src/elastic_dtw/spark/udfs.py
+tests/test_barycenter.py
 tests/test_core.py
+tests/test_soft.py

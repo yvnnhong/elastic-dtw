@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "elastic-dtw"
+version = "0.1.0"
+description = "Dynamic time warping for latitude-longitude paths."
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+authors = [{ name = "Yvonne Hong" }]
+
+[project.optional-dependencies]
+spark = ["pyspark", "pandas"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
