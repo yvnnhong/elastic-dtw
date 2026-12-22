@@ -4,6 +4,8 @@ This is a Dynamic Time Warping library, written specifically for comparing latit
 
 Each path is a list of `(lat, lon)` points. Comparing two paths returns the accumulated Haversine distance in kilometers, the cost matrix, and the alignment path. `r * (len(template) / len(individual))` is the diagonal of the resulting matrix. `W` is how far a cell may sit from it in either direction. 
 
+Please note that `core.py`, `soft.py`, and `barycenter.py` only take lists of (lat, lon) as input, and only score them with the haversine. They do NOT take a generic 1-D series.
+
 ## Install
 
 Not published yet. Still in progress. 
@@ -44,6 +46,8 @@ elastic-dtw/
 ├── pyproject.toml
 ├── docs/
 │   └── how-dtw-works.md
+│   └── how-soft-dtw-works.md
+│   └── how-barycenter-works.md
 ├── src/elastic_dtw/
 │   ├── __init__.py
 │   ├── core.py
@@ -53,8 +57,10 @@ elastic-dtw/
 │       ├── __init__.py
 │       ├── udfs.py
 │       └── pairwise.py
-└── tests/
-    └── test_core.py
+└── tests/   
+        └── test_core.py
+        └── test_soft.py
+        └── test_barycenter.py
 ```
 
 | Path | Role |
