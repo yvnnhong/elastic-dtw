@@ -20,7 +20,7 @@ Use ordinary DTW when you have two GPS tracks and you want one score plus the si
 
 Use Soft-DTW when you want every reasonable lineup to count a little, instead of only the cheapest one. That is `soft.py`. The cheap lineup still counts the most. Use it when you need a smooth score, for example as a loss in training. It does not return one path to draw. Two identical tracks can score a small negative number. Call `soft_dtw_divergence()` if you want a perfect match to score 0. A small `gamma`, such as 0.1, stays close to ordinary DTW. A large `gamma`, such as 10, blends the lineups more.
 
-Use the barycenter when you already have several tracks of the same kind of trip and you want one track that shows the shared route. That is `barycenter.py`. A plain average pairs point 1 with point 1. If one animal is a day late, that pairs the wrong places and smears the route. The barycenter lines the tracks up in time first, then averages the points that landed on each other. It starts from one real input path, the one whose length is the median. It does not average the lengths.
+Use the barycenter when you already have several tracks of the same kind of trip and you want one track that shows the shared route. That is `barycenter.py`. A plain average (without using DTW) pairs point 1 with point 1. If one animal is a day late, that pairs the wrong places and smears the route. The barycenter lines the tracks up in time first, then averages the points that landed on each other. It starts from one real input path, the one whose length is the median. It does not average the lengths.
 
 Use Spark only when you have many separate comparisons. It runs lots of whole DTWs at the same time. It does not make one DTW faster, and it does not cut one cost grid into pieces.
 
