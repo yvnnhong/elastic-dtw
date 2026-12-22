@@ -56,7 +56,8 @@ elastic-dtw/
 │   └── spark/
 │       ├── __init__.py
 │       ├── udfs.py
-│       └── pairwise.py
+│       ├── pairwise.py
+|       └── README.md # Explains when a user should use Spark. 
 └── tests/   
         └── test_core.py
         └── test_soft.py
